@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium VA Portfolio Websites | Ferdinand</title>
+    <meta name="description" content="Professional website portfolios for Virtual Assistants, Freelancers, and Remote Professionals. Stand out online and land more clients.">
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#030712',
+                            900: '#0B0F19',
+                            850: '#0f172a',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Premium Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        .glass-strong {
+            background: rgba(3, 7, 18, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(251, 191, 36, 0.3);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(16, 185, 129, 0.1);
+        }
+
+        /* Text Gradients */
+        .text-gradient {
+            background: linear-gradient(135deg, #fbbf24 0%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .text-gradient-emerald {
+            background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Background Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Device Mockups */
+        .laptop-frame {
+            background: #1e293b;
+            border-radius: 16px 16px 0 0;
+            padding: 12px 12px 0 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255,255,255,0.1);
+            position: relative;
+        }
+        .laptop-screen {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 8px 8px 0 0;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 16/10;
+        }
+        .laptop-base {
+            height: 14px;
+            background: linear-gradient(to bottom, #334155, #1e293b);
+            border-radius: 0 0 12px 12px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .laptop-notch {
+            width: 80px;
+            height: 6px;
+            background: #0f172a;
+            border-radius: 0 0 6px 6px;
+            margin: 0 auto;
+        }
+        
+        .phone-frame {
+            background: #1e293b;
+            border-radius: 32px;
+            padding: 10px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255,255,255,0.1);
+            width: 220px;
+        }
+        .phone-screen {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 24px;
+            overflow: hidden;
+            aspect-ratio: 9/19;
+            position: relative;
+        }
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 20px;
+            background: #1e293b;
+            border-radius: 0 0 12px 12px;
+            z-index: 10;
+        }
+
+        /* Mockup Content */
+        .mockup-header { height: 30px; background: rgba(255,255,255,0.05); display: flex; align-items: center; padding: 0 12px; gap: 6px; }
+        .mockup-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .mockup-content { padding: 16px; }
+        .mockup-line { height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; margin-bottom: 8px; }
+        .mockup-hero { height: 80px; background: linear-gradient(90deg, rgba(251,191,36,0.2), rgba(16,185,129,0.2)); border-radius: 8px; margin-bottom: 12px; }
+        .mockup-img { width: 100%; height: 60px; background: rgba(255,255,255,0.05); border-radius: 6px; margin-bottom: 8px; }
+
+        /* Browser Frame for Samples */
+        .browser-frame {
+            background: #0f172a;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .browser-header {
+            background: rgba(255,255,255,0.03);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Testimonial Carousel */
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .testimonial-slide {
+            min-width: 100%;
+            padding: 0 1rem;
+        }
+        @media (min-width: 768px) {
+            .testimonial-slide { min-width: 50%; }
+        }
+        @media (min-width: 1024px) {
+            .testimonial-slide { min-width: 33.333%; }
+        }
+
+        /* Floating CTA */
+        .floating-cta {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 50;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Gradient Border Button */
+        .btn-gradient {
+            background: linear-gradient(135deg, #f59e0b 0%, #10b981 100%);
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+        .btn-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, #fbbf24 0%, #34d399 100%);
+            z-index: -1;
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .btn-gradient:hover::before { opacity: 1; }
+        .btn-gradient:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -5px rgba(245, 158, 11, 0.4); }
+
+        /* Smooth underline animation */
+        .hover-underline {
+            position: relative;
+        }
+        .hover-underline::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background: linear-gradient(90deg, #fbbf24, #10b981);
+            transition: width 0.3s ease;
+        }
+        .hover-underline:hover::after { width: 100%; }
+    </style>
+<base target="_blank">
+</head>
+<body class="bg-slate-950 text-slate-300 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- Background Blobs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="blob bg-gold-500 w-96 h-96 top-0 left-1/4"></div>
+        <div class="blob bg-emerald-500 w-96 h-96 top-1/3 right-0"></div>
+        <div class="blob bg-purple-500 w-80 h-80 bottom-0 left-1/3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-emerald-500 flex items-center justify-center text-slate-950 font-bold text-lg shadow-lg group-hover:shadow-gold-500/20 transition-all">F</div>
+                    <span class="font-serif text-xl font-bold text-white tracking-wide">Ferdinand<span class="text-gold-400">.</span></span>
+                </a>
+                
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#why" class="text-sm font-medium text-slate-300 hover:text-white hover-underline transition-colors">Why Portfolio</a>
+                    <a href="#included" class="text-sm font-medium text-slate-300 hover:text-white hover-underline transition-colors">What's Included</a>
+                    <a href="#samples" class="text-sm font-medium text-slate-300 hover:text-white hover-underline transition-colors">Samples</a>
+                    <a href="#testimonials" class="text-sm font-medium text-slate-300 hover:text-white hover-underline transition-colors">Testimonials</a>
+                    <a href="#about" class="text-sm font-medium text-slate-300 hover:text-white hover-underline transition-colors">About</a>
+                    <a href="#contact" class="text-sm font-medium text-slate-300 hover:text-white hover-underline transition-colors">Contact</a>
+                </div>
+
+                <div class="hidden md:block">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfYmuOg6N_IB6bFjQC5s2xymshMHYX8zJl280o69La54YQDcw/viewform" target="_blank" class="btn-gradient px-6 py-2.5 rounded-full text-slate-950 font-semibold text-sm inline-flex items-center gap-2">
+                        Get Started <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden text-white p-2">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden absolute top-full left-0 w-full glass-strong border-t border-white/5">
+            <div class="px-6 py-6 space-y-4 flex flex-col">
+                <a href="#why" class="text-slate-300 hover:text-white py-2">Why Portfolio</a>
+                <a href="#included" class="text-slate-300 hover:text-white py-2">What's Included</a>
+                <a href="#samples" class="text-slate-300 hover:text-white py-2">Samples</a>
+                <a href="#testimonials" class="text-slate-300 hover:text-white py-2">Testimonials</a>
+                <a href="#about" class="text-slate-300 hover:text-white py-2">About</a>
+                <a href="#contact" class="text-slate-300 hover:text-white py-2">Contact</a>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfYmuOg6N_IB6bFjQC5s2xymshMHYX8zJl280o69La54YQDcw/viewform" target="_blank" class="btn-gradient px-6 py-3 rounded-full text-slate-950 font-semibold text-center mt-4">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <!-- Text Content -->
+                <div class="reveal active space-y-8">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-gold-400 text-xs font-semibold tracking-wider uppercase border border-gold-400/20">
+                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                        Premium VA Portfolio Service
+                    </div>
+                    
+                    <h1 class="font-serif text-5xl lg:text-7xl font-bold text-white leading-[1.1]">
+                        Are You a VA and Want to Have a <span class="text-gradient italic">Professional Website Portfolio?</span>
+                    </h1>
+                    
+                    <p class="text-lg lg:text-xl text-slate-400 leading-relaxed max-w-xl">
+                        Let us help you stand out online and land more clients with a premium portfolio website designed specifically for Virtual Assistants and freelancers.
+                    </p>
+
+                    <div class="glass inline-flex items-center gap-3 px-6 py-4 rounded-2xl border border-emerald-500/20">
+                        <div class="text-3xl font-bold text-gradient-emerald">₱2,000</div>
+                        <div class="text-sm text-slate-400 leading-tight">One-time payment<br>Professional delivery</div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfYmuOg6N_IB6bFjQC5s2xymshMHYX8zJl280o69La54YQDcw/viewform" target="_blank" class="btn-gradient px-8 py-4 rounded-full text-slate-950 font-bold inline-flex items-center gap-3 shadow-lg shadow-gold-500/20 hover:shadow-gold-500/40 transition-all">
+                            Get My Portfolio Website <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#samples" class="px-8 py-4 rounded-full border border-white/10 text-white font-semibold hover:bg-white/5 hover:border-white/20 transition-all inline-flex items-center gap-2">
+                            <i class="fa-regular fa-eye"></i> View Sample Websites
+                        </a>
+                    </div>
+
+                    <div class="flex items-center gap-4 pt-4">
+                        <div class="flex -space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 border-2 border-slate-950 flex items-center justify-center text-xs font-bold text-white">J</div>
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 border-2 border-slate-950 flex items-center justify-center text-xs font-bold text-white">R</div>
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-pink-600 border-2 border-slate-950 flex items-center justify-center text-xs font-bold text-white">P</div>
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 border-2 border-slate-950 flex items-center justify-center text-xs font-bold text-white">J</div>
+                        </div>
+                        <p class="text-sm text-slate-400"><span class="text-white font-semibold">50+</span> VAs already launched</p>
+                    </div>
+                </div>
+
+                <!-- Visual Mockups -->
+                <div class="relative hidden lg:block">
+                    <div class="animate-float relative z-10">
+                        <div class="laptop-frame transform rotate-y-12 perspective-1000">
+                            <div class="laptop-screen">
+                                <div class="mockup-header">
+                                    <div class="mockup-dot bg-red-500"></div>
+                                    <div class="mockup-dot bg-yellow-500"></div>
+                                    <div class="mockup-dot bg-green-500"></div>
+                                </div>
+                                <div class="mockup-content">
+                                    <div class="flex items-center gap-3 mb-4">
+                                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-400 to-emerald-500"></div>
+                                        <div class="flex-1">
+                                            <div class="mockup-line w-3/4"></div>
+                                            <div class="mockup-line w-1/2"></div>
+                                        </div>
+                                    </div>
+                                    <div class="mockup-hero"></div>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div class="mockup-img h-16"></div>
+                                        <div class="mockup-img h-16"></div>
+                                    </div>
+                                    <div class="mockup-line w-full mt-2"></div>
+                                    <div class="mockup-line w-5/6"></div>
+                                </div>
+                            </div>
+                            <div class="laptop-base">
+                                <div class="laptop-notch"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute -bottom-10 -left-10 z-20 animate-float-delayed">
+                        <div class="phone-frame">
+                            <div class="phone-screen">
+                                <div class="phone-notch"></div>
+                                <div class="mockup-content mt-6">
+                                    <div class="mockup-hero h-16"></div>
+                                    <div class="mockup-img h-8"></div>
+                                    <div class="mockup-img h-8"></div>
+                                    <div class="mockup-line w-full"></div>
+                                    <div class="mockup-line w-2/3"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Decorative Elements -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-to-r from-gold-500/10 to-emerald-500/10 rounded-full blur-3xl -z-10"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why You Need Section -->
+    <section id="why" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="font-serif text-4xl lg:text-5xl font-bold text-white mb-6">Why You Need a <span class="text-gradient">Website Portfolio</span></h2>
+                <p class="text-slate-400 text-lg">In a sea of freelancers, your portfolio is the lighthouse that guides premium clients to your shore.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-3xl reveal group">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-400/20 to-gold-500/5 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Build Credibility Instantly</h3>
+                    <p class="text-slate-400 leading-relaxed">A professional website immediately signals that you are serious about your craft and your business.</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl reveal group" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400/20 to-emerald-500/5 flex items-center justify-center text-emerald-400 text-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Look More Professional</h3>
+                    <p class="text-slate-400 leading-relaxed">Stand head and shoulders above regular resumes. A portfolio speaks louder than any CV or PDF ever could.</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl reveal group" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-400/20 to-blue-500/5 flex items-center justify-center text-blue-400 text-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Land Higher-Paying Clients</h3>
+                    <p class="text-slate-400 leading-relaxed">Premium clients hire professionals who look premium. Your rates reflect your presentation.</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl reveal group" style="transition-delay: 0ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-400/20 to-purple-500/5 flex items-center justify-center text-purple-400 text-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Showcase Skills & Tools</h3>
+                    <p class="text-slate-400 leading-relaxed">Display your services, software proficiency, and expertise all in one elegant, centralized hub.</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl reveal group" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-400/20 to-pink-500/5 flex items-center justify-center text-pink-400 text-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Stand Out from the Crowd</h3>
+                    <p class="text-slate-400 leading-relaxed">Thousands of VAs are applying for the same jobs. A portfolio makes you the unforgettable candidate.</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl reveal group" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-400/20 to-orange-500/5 flex items-center justify-center text-orange-400 text-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Your 24/7 Sales Agent</h3>
+                    <p class="text-slate-400 leading-relaxed">Your portfolio works while you sleep, convincing potential clients of your value around the clock.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What's Included Section -->
+    <section id="included" class="py-24 relative bg-slate-900/30">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-gold-400 font-semibold tracking-wider uppercase text-sm">Complete Package</span>
+                <h2 class="font-serif text-4xl lg:text-5xl font-bold text-white mt-4 mb-6">The <span class="text-gradient">8-Section</span> VA Portfolio Outline</h2>
+                <p class="text-slate-400 text-lg">Every portfolio is meticulously structured to convert visitors into paying clients.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 01 -->
+                <div class="glass-card p-6 rounded-2xl reveal group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-gold-400/10 to-transparent rounded-bl-full -mr-4 -mt-4 transition-all group-hover:scale-150"></div>
+                    <div class="text-5xl font-serif font-bold text-white/5 group-hover:text-gold-400/20 transition-colors absolute top-4 right-4">01</div>
+                    <div class="w-12 h-12 rounded-xl bg-gold-400/10 flex items-center justify-center text-gold-400 text-xl mb-4">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Positioning Statement</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">The very first thing a client reads. Clearly explain who you help, what you do, and the results you deliver.</p>
+                </div>
+
+                <!-- Card 02 -->
+                <div class="glass-card p-6 rounded-2xl reveal group relative overflow-hidden" style="transition-delay: 50ms;">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-emerald-400/10 to-transparent rounded-bl-full -mr-4 -mt-4 transition-all group-hover:scale-150"></div>
+                    <div class="text-5xl font-serif font-bold text-white/5 group-hover:text-emerald-400/20 transition-colors absolute top-4 right-4">02</div>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-400/10 flex items-center justify-center text-emerald-400 text-xl mb-4">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Personal Introduction</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">A human introduction that builds trust and connection with potential clients.</p>
+                </div>
+
+                <!-- Card 03 -->
+                <div class="glass-card p-6 rounded-2xl reveal group relative overflow-hidden" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-blue-400/10 to-transparent rounded-bl-full -mr-4 -mt-4 transition-all group-hover:scale-150"></div>
+                    <div class="text-5xl font-serif font-bold text-white/5 group-hover:text-blue-400/20 transition-colors absolute top-4 right-4">03</div>
+                    <div class="w-12 h-12 rounded-xl bg-blue-400/10 flex items-center justify-center text-blue-400 text-xl mb-4">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Services You Offer</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Showcase your VA services with outcome-focused descriptions that sell results.</p>
+                </div>
+
+                <!-- Card 04 -->
+                <div class="glass-card p-6 rounded-2xl reveal group relative overflow-hidden" style="transition-delay: 150ms;">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-purple-400/10 to-transparent rounded-bl-full -mr-4 -mt-4 transition-all group-hover:scale-150"></div>
+                    <div class="text-5xl font-serif font-bold text-white/5 group-hover:text-purple-400/20 transition-colors absolute top-4 right-4">04</div>
+                    <div class="w-12 h-12 rounded-xl bg-purple-400/10 flex items-center justify-center text-purple-400 text-xl mb-4">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Tools & Software</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Highlight platforms you know: Google Workspace, Notion, Canva, Slack, Trello, Asana, CRMs, and more.</p>
+                </div>
+
+                <!-- Card 05 -->
+                <div class="glass-card p-6 rounded-2xl reveal group relative overflow-hidden" style="transition-delay: 0ms;">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-pink-400/10 to-transparent rounded-bl-full -mr-4 -mt-4 transition-all group-hover:scale-150"></div>
+                    <div class="text-5xl font-serif font-bold text-white/5 group-hover:text-pink-400/20 transition-colors absolute top-4 right-4">05</div>
+                    <div class="w-12 h-12 rounded-xl bg-pink-400/10 flex items-center justify-center text-pink-400 text-xl mb-4">
+                        <i class="fa-solid fa-images"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Work Samples</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Display screenshots, mock projects, training outputs, or before-and-after examples.</p>
+                </div>
+
+                <!-- Card 06 -->
+                <div class="glass-card p-6 rounded-2xl reveal group relative overflow-hidden" style="transition-delay: 50ms;">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-orange-400/10 to-transparent rounded-bl-full -mr-4 -mt-4 transition-all group-hover:scale-150"></div>
+                    <div class="text-5xl font-serif font-bold text-white/5 group-hover:text-orange-400/20 transition-colors absolute top-4 right-4">06</div>
+                    <div class="w-12 h-12 rounded-xl bg-orange-400/10 flex items-center justify-center text-orange-400 text-xl mb-4">
+                        <i class="fa-solid fa-file-contract"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Case Study</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">One strong case study showing the task, solution, and measurable outcome.</p>
+                </div>
+
+                <!-- Card 07 -->
+                <div class="glass-card p-6 rounded-2xl reveal group relative overflow-hidden" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-teal-400/10 to-transparent rounded-bl-full -mr-4 -mt-4 transition-all group-hover:scale-150"></div>
+                    <div class="text-5xl font-serif font-bold text-white/5 group-hover:text-teal-400/20 transition-colors absolute top-4 right-4">07</div>
+                    <div class="w-12 h-12 rounded-xl bg-teal-400/10 flex items-center justify-center text-teal-400 text-xl mb-4">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Testimonials</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Build trust using client feedback, mentor reviews, or training certifications.</p>
+                </div>
+
+                <!-- Card 08 -->
+                <div class="glass-card p-6 rounded-2xl reveal group relative overflow-hidden" style="transition-delay: 150ms;">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-red-400/10 to-transparent rounded-bl-full -mr-4 -mt-4 transition-all group-hover:scale-150"></div>
+                    <div class="text-5xl font-serif font-bold text-white/5 group-hover:text-red-400/20 transition-colors absolute top-4 right-4">08</div>
+                    <div class="w-12 h-12 rounded-xl bg-red-400/10 flex items-center justify-center text-red-400 text-xl mb-4">
+                        <i class="fa-solid fa-phone-volume"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Call to Action</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Guide potential clients on exactly how to contact or hire you immediately.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sample Websites Section -->
+    <section id="samples" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-emerald-400 font-semibold tracking-wider uppercase text-sm">Live Previews</span>
+                <h2 class="font-serif text-4xl lg:text-5xl font-bold text-white mt-4 mb-6">Premium <span class="text-gradient">Portfolio</span> Showcase</h2>
+                <p class="text-slate-400 text-lg">Real websites built for real Virtual Assistants. Click any card to explore the live site.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Sample 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden reveal group">
+                    <div class="browser-frame bg-slate-900 m-4 mb-0">
+                        <div class="browser-header">
+                            <div class="flex gap-1.5">
+                                <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+                            </div>
+                            <div class="flex-1 text-center">
+                                <div class="inline-block px-3 py-1 rounded-md bg-white/5 text-xs text-slate-500 font-mono">jamesevardo.netlify.app</div>
+                            </div>
+                        </div>
+                        <div class="aspect-video bg-gradient-to-br from-slate-800 to-slate-900 relative overflow-hidden">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="text-center">
+                                    <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-blue-400 to-indigo-600 mb-3 flex items-center justify-center text-2xl text-white font-serif font-bold shadow-lg">J</div>
+                                    <div class="text-white font-semibold">James Evardo</div>
+                                    <div class="text-xs text-slate-500 mt-1">Virtual Assistant Portfolio</div>
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <a href="https://jamesevardo.netlify.app/" target="_blank" class="px-6 py-3 bg-white text-slate-950 rounded-full font-semibold text-sm hover:scale-105 transition-transform">View Live Site</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">James Evardo</h3>
+                            <p class="text-sm text-slate-400">Executive Virtual Assistant</p>
+                        </div>
+                        <a href="https://jamesevardo.netlify.app/" target="_blank" class="w-10 h-10 rounded-full glass flex items-center justify-center text-white hover:bg-white/10 transition-colors">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sample 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden reveal group" style="transition-delay: 100ms;">
+                    <div class="browser-frame bg-slate-900 m-4 mb-0">
+                        <div class="browser-header">
+                            <div class="flex gap-1.5">
+                                <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+                            </div>
+                            <div class="flex-1 text-center">
+                                <div class="inline-block px-3 py-1 rounded-md bg-white/5 text-xs text-slate-500 font-mono">rodelyncrispolon.netlify.app</div>
+                            </div>
+                        </div>
+                        <div class="aspect-video bg-gradient-to-br from-slate-800 to-slate-900 relative overflow-hidden">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="text-center">
+                                    <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-pink-400 to-rose-600 mb-3 flex items-center justify-center text-2xl text-white font-serif font-bold shadow-lg">R</div>
+                                    <div class="text-white font-semibold">Rodelyn Crispolon</div>
+                                    <div class="text-xs text-slate-500 mt-1">Social Media Manager</div>
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <a href="https://rodelyncrispolon.netlify.app/#top" target="_blank" class="px-6 py-3 bg-white text-slate-950 rounded-full font-semibold text-sm hover:scale-105 transition-transform">View Live Site</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Rodelyn Crispolon</h3>
+                            <p class="text-sm text-slate-400">Social Media Manager</p>
+                        </div>
+                        <a href="https://rodelyncrispolon.netlify.app/#top" target="_blank" class="w-10 h-10 rounded-full glass flex items-center justify-center text-white hover:bg-white/10 transition-colors">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sample 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden reveal group" style="transition-delay: 0ms;">
+                    <div class="browser-frame bg-slate-900 m-4 mb-0">
+                        <div class="browser-header">
+                            <div class="flex gap-1.5">
+                                <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+                            </div>
+                            <div class="flex-1 text-center">
+                                <div class="inline-block px-3 py-1 rounded-md bg-white/5 text-xs text-slate-500 font-mono">pjtolentinoportfolio.netlify.app</div>
+                            </div>
+                        </div>
+                        <div class="aspect-video bg-gradient-to-br from-slate-800 to-slate-900 relative overflow-hidden">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="text-center">
+                                    <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 mb-3 flex items-center justify-center text-2xl text-white font-serif font-bold shadow-lg">P</div>
+                                    <div class="text-white font-semibold">PJ Tolentino</div>
+                                    <div class="text-xs text-slate-500 mt-1">General Virtual Assistant</div>
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <a href="https://pjtolentinoportfolio.netlify.app/" target="_blank" class="px-6 py-3 bg-white text-slate-950 rounded-full font-semibold text-sm hover:scale-105 transition-transform">View Live Site</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">PJ Tolentino</h3>
+                            <p class="text-sm text-slate-400">General Virtual Assistant</p>
+                        </div>
+                        <a href="https://pjtolentinoportfolio.netlify.app/" target="_blank" class="w-10 h-10 rounded-full glass flex items-center justify-center text-white hover:bg-white/10 transition-colors">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sample 4 -->
+                <div class="glass-card rounded-2xl overflow-hidden reveal group" style="transition-delay: 100ms;">
+                    <div class="browser-frame bg-slate-900 m-4 mb-0">
+                        <div class="browser-header">
+                            <div class="flex gap-1.5">
+                                <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+                            </div>
+                            <div class="flex-1 text-center">
+                                <div class="inline-block px-3 py-1 rounded-md bg-white/5 text-xs text-slate-500 font-mono">jaredlemonsito.netlify.app</div>
+                            </div>
+                        </div>
+                        <div class="aspect-video bg-gradient-to-br from-slate-800 to-slate-900 relative overflow-hidden">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="text-center">
+                                    <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-amber-400 to-orange-600 mb-3 flex items-center justify-center text-2xl text-white font-serif font-bold shadow-lg">J</div>
+                                    <div class="text-white font-semibold">Jared Lemonsito</div>
+                                    <div class="text-xs text-slate-500 mt-1">Tech Virtual Assistant</div>
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <a href="https://jaredlemonsito.netlify.app/" target="_blank" class="px-6 py-3 bg-white text-slate-950 rounded-full font-semibold text-sm hover:scale-105 transition-transform">View Live Site</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Jared Lemonsito</h3>
+                            <p class="text-sm text-slate-400">Tech Virtual Assistant</p>
+                        </div>
+                        <a href="https://jaredlemonsito.netlify.app/" target="_blank" class="w-10 h-10 rounded-full glass flex items-center justify-center text-white hover:bg-white/10 transition-colors">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 relative bg-slate-900/30 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-gold-400 font-semibold tracking-wider uppercase text-sm">Client Love</span>
+                <h2 class="font-serif text-4xl lg:text-5xl font-bold text-white mt-4 mb-6">Trusted by <span class="text-gradient">Aspiring VAs</span></h2>
+            </div>
+
+            <div class="relative reveal">
+                <div class="overflow-hidden">
+                    <div class="testimonial-track" id="testimonialTrack">
+                        <!-- Testimonial 1 -->
+                        <div class="testimonial-slide">
+                            <div class="glass-card p-8 rounded-3xl h-full mx-2">
+                                <div class="flex text-gold-400 text-sm mb-4">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-slate-300 mb-6 leading-relaxed">"The design was incredibly professional. Within a week of launching my portfolio, I started getting inquiries from clients who specifically mentioned how polished my website looked. It gave me instant credibility."</p>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center text-white font-bold">J</div>
+                                    <div>
+                                        <div class="text-white font-semibold">Jaica T.</div>
+                                        <div class="text-sm text-slate-500">Executive VA</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="testimonial-slide">
+                            <div class="glass-card p-8 rounded-3xl h-full mx-2">
+                                <div class="flex text-gold-400 text-sm mb-4">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-slate-300 mb-6 leading-relaxed">"Fast turnaround and amazing attention to detail. Ferdinand understood exactly what I needed. I now feel 100% more confident applying to high-ticket clients because my online presence matches my ambition."</p>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center text-white font-bold">J</div>
+                                    <div>
+                                        <div class="text-white font-semibold">Jared L.</div>
+                                        <div class="text-sm text-slate-500">Tech VA</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 3 -->
+                        <div class="testimonial-slide">
+                            <div class="glass-card p-8 rounded-3xl h-full mx-2">
+                                <div class="flex text-gold-400 text-sm mb-4">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-slate-300 mb-6 leading-relaxed">"I was hesitant at first because of the low price, but the quality is absolutely premium. My portfolio looks like it cost ten times more. The branding is clean, modern, and perfectly represents my services."</p>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white font-bold">P</div>
+                                    <div>
+                                        <div class="text-white font-semibold">PJ T.</div>
+                                        <div class="text-sm text-slate-500">General VA</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 4 -->
+                        <div class="testimonial-slide">
+                            <div class="glass-card p-8 rounded-3xl h-full mx-2">
+                                <div class="flex text-gold-400 text-sm mb-4">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-slate-300 mb-6 leading-relaxed">"Finally, a portfolio that makes me look like the professional I am. The structure is perfect—clients can see my skills, tools, and testimonials all in one place. My response rate from applications tripled."</p>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-violet-500 flex items-center justify-center text-white font-bold">J</div>
+                                    <div>
+                                        <div class="text-white font-semibold">James Carlos E.</div>
+                                        <div class="text-sm text-slate-500">Social Media VA</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 5 -->
+                        <div class="testimonial-slide">
+                            <div class="glass-card p-8 rounded-3xl h-full mx-2">
+                                <div class="flex text-gold-400 text-sm mb-4">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-slate-300 mb-6 leading-relaxed">"The whole process was seamless. Ferdinand delivered a stunning website that truly captures my personal brand. I keep getting compliments from interviewers saying my portfolio stands out from everyone else's."</p>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white font-bold">S</div>
+                                    <div>
+                                        <div class="text-white font-semibold">Sammy B.</div>
+                                        <div class="text-sm text-slate-500">Real Estate VA</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Controls -->
+                <div class="flex justify-center gap-3 mt-8">
+                    <button onclick="moveCarousel(-1)" class="w-12 h-12 rounded-full glass flex items-center justify-center text-white hover:bg-white/10 transition-colors">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button onclick="moveCarousel(1)" class="w-12 h-12 rounded-full glass flex items-center justify-center text-white hover:bg-white/10 transition-colors">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Paid Courses Section -->
+    <section class="py-24 relative">
+        <div class="max-w-5xl mx-auto px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-8 md:p-16 text-center relative overflow-hidden reveal">
+                <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-gold-500/10 via-transparent to-emerald-500/10 pointer-events-none"></div>
+                <div class="relative z-10">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-gold-400 to-emerald-500 flex items-center justify-center text-slate-950 text-2xl mb-6 shadow-lg shadow-gold-500/20">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h2 class="font-serif text-3xl md:text-5xl font-bold text-white mb-6">Upgrade Your Skills</h2>
+                    <p class="text-slate-400 text-lg max-w-2xl mx-auto mb-8">Learn the skills needed to become a high-value Virtual Assistant with our premium paid courses. Master the tools and strategies that top-earning VAs use every day.</p>
+                    <a href="https://ferdycapizenova.github.io/Paid-Courses/" target="_blank" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white text-slate-950 font-bold hover:bg-slate-200 transition-colors shadow-xl">
+                        View Paid Courses <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative bg-slate-900/30">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <div class="relative">
+                        <div class="aspect-[4/5] rounded-3xl overflow-hidden glass-card relative">
+                            <div class="absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-950 flex items-center justify-center">
+                                <div class="text-center">
+                                    <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-gold-400 via-emerald-400 to-blue-500 p-1 mb-6">
+                                        <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center">
+                                            <i class="fa-solid fa-user text-5xl text-slate-700"></i>
+                                        </div>
+                                    </div>
+                                    <div class="text-2xl font-serif font-bold text-white">Ferdinand</div>
+                                    <div class="text-gold-400 text-sm font-medium mt-1">VA & Social Media Manager</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Decorative -->
+                        <div class="absolute -bottom-6 -right-6 w-48 h-48 bg-gradient-to-br from-gold-500/20 to-emerald-500/20 rounded-full blur-2xl -z-10"></div>
+                        <div class="absolute -top-6 -left-6 w-48 h-48 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-full blur-2xl -z-10"></div>
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <span class="text-emerald-400 font-semibold tracking-wider uppercase text-sm">Meet the Creator</span>
+                    <h2 class="font-serif text-4xl lg:text-5xl font-bold text-white mt-4 mb-6">Hi, I'm <span class="text-gradient">Ferdinand</span></h2>
+                    <div class="space-y-4 text-slate-400 text-lg leading-relaxed mb-8">
+                        <p>A Virtual Assistant and Social Media Manager helping freelancers and VAs build premium online portfolios that attract more opportunities and clients.</p>
+                        <p>My goal is simple: to help aspiring freelancers look professional online even without years of experience. You deserve to be seen as the expert you are becoming.</p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-6 mb-8">
+                        <div class="text-center p-4 rounded-2xl glass">
+                            <div class="text-3xl font-bold text-gradient mb-1">50+</div>
+                            <div class="text-xs text-slate-500 uppercase tracking-wider">Portfolios Built</div>
+                        </div>
+                        <div class="text-center p-4 rounded-2xl glass">
+                            <div class="text-3xl font-bold text-gradient-emerald mb-1">100%</div>
+                            <div class="text-xs text-slate-500 uppercase tracking-wider">Satisfaction</div>
+                        </div>
+                        <div class="text-center p-4 rounded-2xl glass">
+                            <div class="text-3xl font-bold text-white mb-1">₱2k</div>
+                            <div class="text-xs text-slate-500 uppercase tracking-wider">Starting Price</div>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="inline-flex items-center gap-2 text-gold-400 font-semibold hover:text-gold-300 transition-colors">
+                        Let's work together <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Social Section -->
+    <section id="contact" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-gold-400 font-semibold tracking-wider uppercase text-sm">Get in Touch</span>
+                <h2 class="font-serif text-4xl lg:text-5xl font-bold text-white mt-4 mb-6">Let's <span class="text-gradient">Connect</span></h2>
+                <p class="text-slate-400 text-lg">Ready to elevate your online presence? Reach out through any of these channels.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <a href="https://www.facebook.com/FerdycapizenoVA/" target="_blank" class="glass-card p-6 rounded-2xl flex items-center gap-4 group reveal hover:border-blue-500/30">
+                    <div class="w-14 h-14 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-semibold">Facebook</h3>
+                        <p class="text-sm text-slate-500">@FerdycapizenoVA</p>
+                    </div>
+                </a>
+
+                <a href="https://www.instagram.com/offx.marcos/" target="_blank" class="glass-card p-6 rounded-2xl flex items-center gap-4 group reveal hover:border-pink-500/30" style="transition-delay: 50ms;">
+                    <div class="w-14 h-14 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-semibold">Instagram</h3>
+                        <p class="text-sm text-slate-500">@offx.marcos</p>
+                    </div>
+                </a>
+
+                <a href="https://www.tiktok.com/@ferdycapizenova" target="_blank" class="glass-card p-6 rounded-2xl flex items-center gap-4 group reveal hover:border-cyan-500/30" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-semibold">TikTok</h3>
+                        <p class="text-sm text-slate-500">@ferdycapizenova</p>
+                    </div>
+                </a>
+
+                <a href="https://www.linkedin.com/in/ferdinand-cortel/" target="_blank" class="glass-card p-6 rounded-2xl flex items-center gap-4 group reveal hover:border-blue-600/30">
+                    <div class="w-14 h-14 rounded-xl bg-blue-600/10 flex items-center justify-center text-blue-500 text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-semibold">LinkedIn</h3>
+                        <p class="text-sm text-slate-500">Ferdinand Cortel</p>
+                    </div>
+                </a>
+
+                <a href="mailto:Dferdie1@gmail.com" class="glass-card p-6 rounded-2xl flex items-center gap-4 group reveal hover:border-gold-500/30" style="transition-delay: 50ms;">
+                    <div class="w-14 h-14 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-400 text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-semibold">Email</h3>
+                        <p class="text-sm text-slate-500">Dferdie1@gmail.com</p>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/639511481840" target="_blank" class="glass-card p-6 rounded-2xl flex items-center gap-4 group reveal hover:border-emerald-500/30" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-semibold">WhatsApp</h3>
+                        <p class="text-sm text-slate-500">09511481840</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-emerald-900/10 to-transparent"></div>
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-10 reveal">
+            <h2 class="font-serif text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">Ready to Build Your <span class="text-gradient">Professional Website Portfolio?</span></h2>
+            <p class="text-xl text-slate-400 mb-10 max-w-2xl mx-auto">Let's create a premium online presence that helps you stand out and land more clients. Your future self will thank you.</p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfYmuOg6N_IB6bFjQC5s2xymshMHYX8zJl280o69La54YQDcw/viewform" target="_blank" class="inline-flex items-center gap-3 px-10 py-5 rounded-full btn-gradient text-slate-950 font-bold text-lg shadow-2xl shadow-gold-500/20 hover:shadow-gold-500/40 transition-all hover:-translate-y-1">
+                Message Me Now <i class="fa-solid fa-paper-plane"></i>
+            </a>
+            <p class="mt-6 text-sm text-slate-500">Limited slots available. Secure your spot today.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-12 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-gold-400 to-emerald-500 flex items-center justify-center text-slate-950 font-bold text-sm">F</div>
+                    <span class="font-serif text-lg font-bold text-white">Ferdinand<span class="text-gold-400">.</span></span>
+                </div>
+                
+                <div class="flex items-center gap-6">
+                    <a href="https://www.facebook.com/FerdycapizenoVA/" target="_blank" class="text-slate-500 hover:text-white transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/offx.marcos/" target="_blank" class="text-slate-500 hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@ferdycapizenova" target="_blank" class="text-slate-500 hover:text-white transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://www.linkedin.com/in/ferdinand-cortel/" target="_blank" class="text-slate-500 hover:text-white transition-colors"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+
+                <p class="text-slate-600 text-sm"> Premium VA Portfolios. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating CTA -->
+    <div class="floating-cta">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfYmuOg6N_IB6bFjQC5s2xymshMHYX8zJl280o69La54YQDcw/viewform" target="_blank" class="w-14 h-14 rounded-full btn-gradient flex items-center justify-center text-slate-950 shadow-2xl shadow-gold-500/30 hover:scale-110 transition-transform" title="Get Started">
+            <i class="fa-solid fa-bolt text-xl"></i>
+        </a>
+    </div>
+
+    <!-- Scroll to Top -->
+    <button id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-24 right-6 w-12 h-12 rounded-full glass-strong border border-white/10 text-white flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-white/10 z-40">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-strong');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-3');
+            } else {
+                navbar.classList.remove('glass-strong');
+                navbar.classList.remove('py-3');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        // Mobile Menu
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Testimonial Carousel
+        let currentSlide = 0;
+        const track = document.getElementById('testimonialTrack');
+        const slides = track.children;
+        const totalSlides = slides.length;
+        let slidesPerView = 1;
+
+        function updateSlidesPerView() {
+            if (window.innerWidth >= 1024) slidesPerView = 3;
+            else if (window.innerWidth >= 768) slidesPerView = 2;
+            else slidesPerView = 1;
+        }
+
+        function moveCarousel(direction) {
+            updateSlidesPerView();
+            const maxSlide = totalSlides - slidesPerView;
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = maxSlide;
+            if (currentSlide > maxSlide) currentSlide = 0;
+            
+            const slideWidth = 100 / slidesPerView;
+            track.style.transform = `translateX(-${currentSlide * slideWidth}%)`;
+        }
+
+        window.addEventListener('resize', () => {
+            updateSlidesPerView();
+            track.style.transform = `translateX(-${currentSlide * (100/slidesPerView)}%)`;
+        });
+
+        // Auto-play carousel
+        setInterval(() => moveCarousel(1), 5000);
+
+        // Scroll to Top Button
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+                scrollTopBtn.classList.add('opacity-100', 'pointer-events-auto');
+            } else {
+                scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+                scrollTopBtn.classList.remove('opacity-100', 'pointer-events-auto');
+            }
+        });
+
+        // Initialize
+        updateSlidesPerView();
+    </script>
+</body>
+</html>
